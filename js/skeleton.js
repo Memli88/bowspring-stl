@@ -29,7 +29,7 @@ function ik(R, T, l1, l2, pole, maxExt) {
   p = V.norm(p);
   return { joint: V.madd(V.madd(R, dir, a), p, h), end: V.madd(R, dir, dd), err, pole: p };
 }
-function boneQ(a, b, pole, flip) {
+export function boneQ(a, b, pole, flip) {
   const y = V.norm(V.sub(b, a));
   let z = V.sub(pole, V.scale(y, V.dot(pole, y)));
   if (V.len(z) < 1e-4) z = [0, 0, 1];

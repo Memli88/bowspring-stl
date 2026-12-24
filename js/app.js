@@ -7,6 +7,7 @@ import { SHAPES } from './hand.js';
 import { POSES, SEQ, BACK, MUSCLE_FA, BAND_FA, SECTIONS, TERMS, DIGDRAG, SAFETY } from './content.js';
 import { closeupHTML, closeupClick } from './closeup.js';
 import { closeItems } from './palm3d.js';
+import { between, settle, calm } from './transition.js';
 
 const $ = (s) => document.querySelector(s), fa = (n) => String(n).replace(/\d/g, (d) => '۰۱۲۳۴۵۶۷۸۹'[d]);
 const ease = (t) => t * t * (3 - 2 * t);
@@ -23,6 +24,7 @@ function stepData(i) {
   return { st, side, c, pose, hand, foot, props, key };
 }
 const STEPS = SEQ.map((_, i) => stepData(i));
+for (const d of STEPS) d.pose = settle(d.pose);
 const TRANS = 4;
 const HOLD = STEPS.reduce((a, d) => a + d.c.hold, 0);
 let K = (900 - TRANS * STEPS.length) / HOLD; // پیش‌فرض: دقیقاً ۱۵ دقیقه
@@ -63,7 +65,7 @@ const cam = { yaw: 38, pit: 14, dist: 3, target: [0, .5, 0], fov: .62, zoom: 1, 
 // ---------------- timeline ----------------
 function currentPose(now) {
   const s = STEPS[A.idx], prev = A.idx > 0 ? STEPS[A.idx - 1] : s;
-  if (A.t < TRANS && A.idx > 0 || (A.idx === 0 && A.t < 1.5)) { const k = A.idx === 0 ? 1 : ease(clamp(A.t / TRANS, 0, 1)); return blend(prev.pose, s.pose, k); }
+  if (A.t < TRANS && A.idx > 0 || (A.idx === 0 && A.t < 1.5)) { return A.idx === 0 ? s.pose : between(prev.pose, s.pose, clamp(A.t / TRANS, 0, 1), A.idx); }
   return s.pose;
 }
 function breathAt(s, tt) {
@@ -176,7 +178,7 @@ function frame(now) {
     A.t += dt; clock += dt;
     if (A.t >= stepDur(A.idx)) { if (A.idx < STEPS.length - 1 && A.auto) go(A.idx + 1); else if (A.idx >= STEPS.length - 1) { setPlay(false); $('#isTxt').textContent = 'پایان'; } else A.t = stepDur(A.idx) - .01; }
   }
-  const d = STEPS[A.idx], P = { ...currentPose(now) }; let S = solve(P); lastSolve = S;
+  const d = STEPS[A.idx], P = { ...currentPose(now) }; let S = calm(solve(P), A.idx, A.t / TRANS); lastSolve = S;
   if (d.st.id === 'wristPrep') {   // slow wrist circles with a soft curl and release of the fingers
     const tt = now / 1000, amp = clamp(A.t - TRANS + 1, 0, 1), dirn = Math.floor(tt / 9) % 2 ? -1 : 1, k = .5 - .5 * Math.cos(tt * 1.3);
     const move = (h, sg) => ({ ...h, wr: h.wr + 38 * amp * Math.sin(tt * 1.7), dev: 18 * amp * sg * dirn * Math.cos(tt * 1.7), sh: h.sh.map((v, i) => v + (SHAPES.seed[i] - v) * k * amp) });

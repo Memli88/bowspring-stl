@@ -377,7 +377,6 @@ def build_head():
 
 exec(open(os.path.join(HERE, 'bake_extra.py')).read())
 exec(open(os.path.join(HERE, 'mh_body.py'), encoding='utf-8').read())
-exec(open(os.path.join(HERE, 'stl_body.py'), encoding='utf-8').read())
 
 # ------------------------------------------------------------------ write
 def main():
