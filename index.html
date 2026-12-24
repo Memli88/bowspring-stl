@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no,maximum-scale=1">
+<title>بواسپرینگ پاور فلو</title>
+<meta name="theme-color" content="#0b0e14">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Bowspring">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" id="touchIcon" href="icons/apple-touch-icon.png">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<canvas id="gl"></canvas>
+<div id="noGL" hidden>WebGL در این مرورگر فعال نیست.</div>
+
+<header id="top">
+  <button id="btnMenu" class="ib" aria-label="فهرست حرکات"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10" /></svg></button>
+  <div id="titles"><div id="tFa">—</div><div id="tEn"></div></div>
+  <div id="stepNo">۱/۱</div>
+</header>
+<div id="island"><span id="isDot"></span><span id="isTxt">آماده</span><span id="isTime">0:00</span></div>
+
+<div id="layers">
+  <button class="chip on" data-l="skin">پوست</button><button class="chip on" data-l="muscle">عضله</button>
+  <button class="chip" data-l="bone">اسکلت</button><button class="chip on" data-l="bandha">باندا</button>
+  <input id="skinA" type="range" min="4" max="100" value="100" aria-label="شفافیت پوست">
+</div>
+
+<section id="sheet" class="collapsed">
+  <div id="grab"><span></span></div>
+  <div id="dock">
+    <div id="ring"><svg viewBox="0 0 100 100"><circle class="rb" cx="50" cy="50" r="44"/><circle id="rp" class="rp" cx="50" cy="50" r="44"/></svg><div id="rt"><b id="rPhase">دم</b><i id="rCount">4</i></div></div>
+    <div id="ctrls">
+      <button id="bPrev" class="ib big" aria-label="قبلی"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+      <button id="bPlay" class="ib play" aria-label="پخش"><svg id="icPlay" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg><svg id="icPause" viewBox="0 0 24 24" hidden><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg></button>
+      <button id="bNext" class="ib big" aria-label="بعدی"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+    </div>
+    <div id="meta"><div id="secName"></div><div id="timeLeft"></div></div>
+  </div>
+  <div id="bar"><i id="barFill"></i></div>
+  <nav id="tabs"><button class="on" data-t="limbs">دست و پا</button><button data-t="back">کمر و لگن</button><button data-t="mus">عضلات</button><button data-t="palm">کف دست/پا</button><button data-t="cue">راهنما</button></nav>
+  <div id="panel"></div>
+</section>
+
+<aside id="drawer" hidden>
+  <div id="dhead"><b>فهرست حرکات</b><span id="dsum"></span><button id="dClose" class="ib" aria-label="بستن"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <div id="dset"><label><input type="checkbox" id="optSound" checked> صدای زنگ</label><label><input type="checkbox" id="optAuto" checked> پیشروی خودکار</label></div>
+  <ol id="dlist"></ol>
+</aside>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
